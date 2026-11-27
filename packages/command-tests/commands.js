@@ -135,15 +135,17 @@ async function main() {
         await testRelease();
 
         logger(`Checking dependencies files...`);
-        await checkDependenciesFiles(isNative, boilerplate, version);
+        checkDependenciesFiles();
 
         logger(`Testing npm start...`);
         await testStart();
 
-        // Check native dependency management
         if (isNative) {
             logger(`Testing native dependency management...`);
             await testNativeDependencyManagement();
+        } else {
+            logger(`Testing dependencies of custom bundles...`);
+            await testCustomBundleDependencies();
         }
 
         logger(`Tested!`);
@@ -246,38 +248,46 @@ async function main() {
             }
         }
 
-        async function checkDependenciesFiles(isNative, boilerplate, version) {
-            const dependenciesJSONFile = join(workDir, "dist", "tmp", "widgets", "dependencies.json");
-            const dependenciesTxtFile = join(workDir, "dist", "tmp", "widgets", "dependencies.txt");
-
-            if (!existsSync(dependenciesJSONFile) || !existsSync(dependenciesTxtFile)) {
-                throw new Error("Expected dependencies files to be generated, but it wasn't.");
+        function checkDependenciesFiles() {
+            assertPackageExistsInDependencies("style-inject");
+            if (isNative || boilerplate === "full") {
+                assertPackageExistsInDependencies("@mendix/pluggable-widgets-tools");
             }
+            if (!isNative && boilerplate === "full") {
+                assertPackageExistsInDependencies("classnames");
+            }
+        }
 
-            const dependenciesJSON = JSON.parse(readFileSync(dependenciesJSONFile, "utf8"));
-            const dependenciesText = readFileSync(dependenciesTxtFile, "utf8");
-
-            const packageName = isNative
-                ? version === "latest"
-                    ? "@mendix/pluggable-widgets-tools"
-                    : null
-                : boilerplate === "full"
-                  ? "classnames"
-                  : null;
-
+        function assertPackageExistsInDependencies(packageName) {
+            const dependenciesDir = join(workDir, "dist", "tmp", "widgets");
+            const dependenciesJSON = JSON.parse(readFileSync(join(dependenciesDir, "dependencies.json"), "utf8"));
+            const dependenciesText = readFileSync(join(dependenciesDir, "dependencies.txt"), "utf8");
             if (
-                packageName &&
-                (!dependenciesJSON.some(dependency => Object.keys(dependency)[0].includes(packageName)) ||
-                    !dependenciesText.includes(packageName))
+                !dependenciesJSON.some(dependency => packageName in dependency) ||
+                !dependenciesText.includes(`Name: ${packageName}`)
             ) {
                 throw new Error(`The "${packageName}" could not be found in the dependencies files.`);
-            } else if (
-                !packageName &&
-                (dependenciesJSON.length !== 0 ||
-                    !(dependenciesText.includes("No third parties dependencies") || dependenciesText === ""))
-            ) {
-                throw new Error("Unexpected content in dependencies files.");
             }
+        }
+
+        async function testCustomBundleDependencies() {
+            writeFileSync(join(workDir, "extra-bundle.js"), `export { default } from "ansi-colors";\n`);
+            writeFileSync(
+                join(workDir, "rollup.config.mjs"),
+                `import commonjs from "@rollup/plugin-commonjs";
+import { nodeResolve } from "@rollup/plugin-node-resolve";
+export default args => [
+    {
+        input: "extra-bundle.js",
+        output: { format: "es", file: "dist/tmp/widgets/extra-bundle.mjs" },
+        plugins: [nodeResolve(), commonjs()]
+    },
+    ...args.configDefaultConfig
+];
+`
+            );
+            await execAsync("npm run release", workDir, logger);
+            assertPackageExistsInDependencies("ansi-colors");
         }
 
         async function testStart() {

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+-   We fixed the `dependencies.txt` and `dependencies.json` files of widgets missing bundled packages. They now list every bundled version of a package, and for web widgets also the packages in the editor preview, the editor configuration and the bundles added by a custom rollup configuration.
+
 ## [11.16.1] - 2026-11-24
 
 ### Changed
