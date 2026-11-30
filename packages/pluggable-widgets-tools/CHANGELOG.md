@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+-   We fixed an issue where native widgets with a custom `rollup.config.js` or `rollup.config.mjs` failed to build with the error `loadConfigFile is not a function`.
+
 ## [11.16.1] - 2026-11-24
 
 ### Changed
