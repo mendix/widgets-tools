@@ -129,7 +129,8 @@ async function hasNativeCode(dir) {
         (
             await fg(["**/{android,ios}/*", "**/*.podspec"], {
                 cwd: dir,
-                ignore: ["**/example*/**", "**/__tests__/**", "**/docs/**"]
+                // Nested node_modules belong to other packages (e.g. symlinked deps of workspace packages), not to this one
+                ignore: ["**/node_modules/**", "**/example*/**", "**/__tests__/**", "**/docs/**"]
             })
         ).length > 0
     );
