@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+-   We fixed an issue where a workspace package (for example, `@mendix/piw-native-utils-internal`) was listed as a native dependency of a native widget because a dependency with native code was installed in its own `node_modules` folder. This caused `npm install` to fail in native apps that use the widget.
+
 ## [11.16.1] - 2026-11-24
 
 ### Changed
