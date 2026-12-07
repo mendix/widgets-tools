@@ -89,7 +89,6 @@ export default async args => {
     const licensePlugin = production
         ? license({
               thirdParty: {
-                  includePrivate: true,
                   multipleVersions: true,
                   output: [
                       {
