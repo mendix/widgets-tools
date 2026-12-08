@@ -9,7 +9,7 @@ import replace from "rollup-plugin-re";
 import typescript from "@rollup/plugin-typescript";
 import url from "@rollup/plugin-url";
 import colors from "ansi-colors";
-import loadConfigFile from "rollup/dist/loadConfigFile.js";
+import rollupLoadConfigFile from "rollup/dist/loadConfigFile.js";
 import clear from "rollup-plugin-clear";
 import command from "rollup-plugin-command";
 import terser from "@rollup/plugin-terser";
@@ -22,6 +22,7 @@ import { widgetName, widgetOrganization, widgetVersion } from "../dist/widget/pa
 import { widgetRoot } from "../dist/widget/paths.js";
 
 const { cp } = shelljs;
+const { loadConfigFile } = rollupLoadConfigFile;
 const { blue } = colors;
 
 const outDir = join(widgetRoot, "/dist/tmp/widgets/");
