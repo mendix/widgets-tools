@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 -   We fixed an issue where a workspace package (for example, `@mendix/piw-native-utils-internal`) was listed as a native dependency of a native widget because a dependency with native code was installed in its own `node_modules` folder. This caused `npm install` to fail in native apps that use the widget.
 -   We fixed an issue where native widgets with a custom `rollup.config.js` or `rollup.config.mjs` failed to build with the error `loadConfigFile is not a function`.
--   We fixed the `dependencies.txt` and `dependencies.json` files of widgets missing bundled packages. They now list every bundled version of a package, and for web widgets also the packages in the editor preview, the editor configuration and the bundles added by a custom rollup configuration.
+-   We fixed the `dependencies.txt` and `dependencies.json` files for web widgets. They now list every bundled version of a package imported by the widget, editor preview, editor configuration, and custom bundles added with custom rollup config.
 
 ### Changed
 
