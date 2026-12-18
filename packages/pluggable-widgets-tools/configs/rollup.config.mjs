@@ -85,6 +85,23 @@ const cssUrlTransform = asset =>
 
 export default async args => {
     const production = Boolean(args.configProduction);
+    // A single instance for all bundles: it keeps what it found across bundles, so each bundle writes the full list.
+    const licensePlugin = production
+        ? license({
+              thirdParty: {
+                  multipleVersions: true,
+                  output: [
+                      {
+                          file: join(outDir, "dependencies.txt")
+                      },
+                      {
+                          file: join(outDir, "dependencies.json"),
+                          template: licenseCustomTemplate
+                      }
+                  ]
+              }
+          })
+        : null;
     if (projectPath) {
         console.info(colors.blue(`Project Path: ${projectPath}`));
     }
@@ -213,10 +230,15 @@ export default async args => {
     if (existingConfigPath != null) {
         const customConfig = await loadConfigFile(existingConfigPath, { ...args, configDefaultConfig: result });
         customConfig.warnings.flush();
-        return customConfig.options;
+        return licensePlugin ? customConfig.options.map(withLicensePlugin) : customConfig.options;
     }
 
     return result;
+
+    function withLicensePlugin(config) {
+        const hasLicensePlugin = config.plugins.some(plugin => plugin.name === licensePlugin.name);
+        return hasLicensePlugin ? config : { ...config, plugins: [...config.plugins, licensePlugin] };
+    }
 
     function getCommonPlugins(config) {
         return [
@@ -273,22 +295,7 @@ export default async args => {
                 : null,
             image(),
             production ? terser() : null,
-            config.licenses
-                ? license({
-                      thirdParty: {
-                          includePrivate: true,
-                          output: [
-                              {
-                                  file: join(outDir, "dependencies.txt")
-                              },
-                              {
-                                  file: join(outDir, "dependencies.json"),
-                                  template: licenseCustomTemplate
-                              }
-                          ]
-                      }
-                  })
-                : null,
+            licensePlugin,
             // We need to create .mpk and copy results to test project after bundling is finished.
             // In case of a regular build is it is on `writeBundle` of the last config we define
             // (since rollup processes configs sequentially). But in watch mode rollup re-bundles only
