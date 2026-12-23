@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+-   We fixed an issue where release builds of web widgets were transpiled to ES5, which made them larger. They now target the browsers in the browserslist `defaults` query.
+
 ## [11.16.2] - 2026-12-18
 
 ### Fixed
