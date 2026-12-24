@@ -144,7 +144,7 @@ function toClientPropType(
             const imageType = isNative ? "NativeImage" : "WebImage";
             return `${prop.$.allowUpload === "true" ? "EditableImageValue" : "DynamicValue"}<${imageType}>`;
         case "file":
-            return prop.$.allowUpload ? "EditableFileValue" : "DynamicValue<FileValue>";
+            return prop.$.allowUpload === "true" ? "EditableFileValue" : "DynamicValue<FileValue>";
         case "datasource":
             return prop.$.isList === "true" ? "ListValue" : "DynamicValue<ObjectItem>";
         case "attribute": {
