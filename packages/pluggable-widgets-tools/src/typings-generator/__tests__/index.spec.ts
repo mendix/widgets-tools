@@ -13,6 +13,8 @@ import { fileInput, fileInputNative } from "./inputs/file";
 import { fileNativeOutput, fileWebOutput } from "./outputs/file";
 import { listFileInput, listFileInputNative } from "./inputs/list-files";
 import { listFileNativeOutput, listFileWebOutput } from "./outputs/list-files";
+import { linkedFileImageInput, linkedFileImageInputNative } from "./inputs/linked-file-image";
+import { linkedFileImageNativeOutput, linkedFileImageWebOutput } from "./outputs/linked-file-image";
 import { datasourceInput, datasourceInputNative } from "./inputs/datasource";
 import { datasourceNativeOutput, datasourceWebOutput } from "./outputs/datasource";
 import { generateForWidget } from "../generate";
@@ -257,6 +259,16 @@ describe("Generating tests", () => {
     it("Generates a parsed typing from XML for native using images", () => {
         const newContent = generateNativeTypesFor(imageNativeInput);
         expect(newContent).toBe(imageNativeOutput);
+    });
+
+    it("Generates a parsed typing from XML for web using file and image linked to a datasource", () => {
+        const newContent = generateFullTypesFor(linkedFileImageInput);
+        expect(newContent).toBe(linkedFileImageWebOutput);
+    });
+
+    it("Generates a parsed typing from XML for native using file and image linked to a datasource", () => {
+        const newContent = generateNativeTypesFor(linkedFileImageInputNative);
+        expect(newContent).toBe(linkedFileImageNativeOutput);
     });
 
     it("Generates a parsed typing from XML for web using single object datasource", () => {

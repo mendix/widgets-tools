@@ -13,6 +13,7 @@ export interface MyWidgetContainerProps {
     file2?: DynamicValue<FileValue>;
     file3: EditableFileValue;
     file4?: EditableFileValue;
+    file5: DynamicValue<FileValue>;
     description: EditableValue<string>;
     action?: ActionValue;
 }
@@ -25,6 +26,7 @@ export interface MyWidgetPreviewProps {
     file2: string;
     file3: string;
     file4: string;
+    file5: string;
     description: string;
     action: {} | null;
 }
@@ -36,6 +38,7 @@ export const fileNativeOutput = `export interface MyWidgetProps<Style> {
     file2?: DynamicValue<FileValue>;
     file3: EditableFileValue;
     file4?: EditableFileValue;
+    file5: DynamicValue<FileValue>;
     description: EditableValue<string>;
     action?: ActionValue;
 }`;

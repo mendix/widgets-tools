@@ -142,9 +142,15 @@ function toClientPropType(
             return isNative ? "DynamicValue<NativeIcon>" : "DynamicValue<WebIcon>";
         case "image":
             const imageType = isNative ? "NativeImage" : "WebImage";
+            if (isLinkedToListDataSource(prop, resolveProp)) {
+                return `ListImageValue<${imageType}>`;
+            }
             return `${prop.$.allowUpload === "true" ? "EditableImageValue" : "DynamicValue"}<${imageType}>`;
         case "file":
-            return prop.$.allowUpload ? "EditableFileValue" : "DynamicValue<FileValue>";
+            if (isLinkedToListDataSource(prop, resolveProp)) {
+                return "ListFileValue";
+            }
+            return prop.$.allowUpload === "true" ? "EditableFileValue" : "DynamicValue<FileValue>";
         case "datasource":
             return prop.$.isList === "true" ? "ListValue" : "DynamicValue<ObjectItem>";
         case "attribute": {
