@@ -20,6 +20,8 @@ const importableModules = [
         "ListAttributeListValue",
         "ListAttributeValue",
         "ListExpressionValue",
+        "ListFileValue",
+        "ListImageValue",
         "ListReferenceSetValue",
         "ListReferenceValue",
         "ListValue",

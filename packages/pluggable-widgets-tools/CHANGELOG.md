@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+-   We added the `ListFileValue` and `ListImageValue` types for file and image properties linked to a list data source.
+
 ### Fixed
 
 -   We fixed an issue where a file property with `allowUpload="false"` got the `EditableFileValue` type instead of `DynamicValue<FileValue>`.
