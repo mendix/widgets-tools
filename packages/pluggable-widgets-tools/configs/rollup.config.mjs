@@ -140,7 +140,7 @@ export default async args => {
                     extensions,
                     transpile: production,
                     babelConfig: {
-                        presets: ["@babel/preset-env"],
+                        presets: [["@babel/preset-env", { targets: "defaults" }]],
                         allowAllFormats: true
                     },
                     external: outputFormat === "es" ? [] : webExternal,
@@ -178,7 +178,7 @@ export default async args => {
                     sourceMaps: !production,
                     extensions,
                     transpile: production,
-                    babelConfig: { presets: ["@babel/preset-env"] },
+                    babelConfig: { presets: [["@babel/preset-env", { targets: "defaults" }]] },
                     external: commonExternalLibs
                 })
             ],
