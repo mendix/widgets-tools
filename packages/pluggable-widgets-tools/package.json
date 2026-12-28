@@ -75,7 +75,7 @@
     "fast-glob": "^3.0.0",
     "fs-extra": "^11.3.4",
     "identity-obj-proxy": "^3.0.0",
-    "jasmine": "^3.6.2",
+    "jasmine": "^7.1.0",
     "jasmine-core": "^3.6.0",
     "jest": "~30.5.0",
     "jest-environment-jsdom": "~30.3.0",
